@@ -232,6 +232,48 @@ class MiniMaxH3ClientTest {
           RequestOptions.builder().pollingInterval(Duration.ofMillis(1)).pollingMaxWait(Duration.ofSeconds(1)).build()));
     }
 
+
+  @Test
+  void textToImageSendsParametersAndDecodesImages() throws Exception {
+    CapturingTransport createTransport = new CapturingTransport("{\"id\":\"image-1\"}");
+    MiniMaxH3Client client = MiniMaxH3Client.builder().apiKey("test").transport(createTransport).build();
+    ai.runapi.minimaxh3.types.TextToImageParams params = ai.runapi.minimaxh3.types.TextToImageParams.builder()
+        .model("minimax-h3").prompt("A landscape").enablePromptExpansion(false).seed(0).build();
+    assertEquals("image-1", client.textToImage().create(params).getId());
+    assertEquals("POST", createTransport.request.getMethod().name());
+    assertEquals("/api/v1/minimax_h3/text_to_image", createTransport.request.getPath());
+    JsonNode body = bodyJson(createTransport.request);
+    assertEquals("minimax-h3", body.get("model").asText());
+    assertEquals(false, body.get("enable_prompt_expansion").asBoolean());
+    assertEquals(0, body.get("seed").asInt());
+    CapturingTransport getTransport = new CapturingTransport("{\"id\":\"image-1\",\"status\":\"completed\",\"images\":[{\"url\":\"https://file.runapi.ai/image.png\"}]}");
+    MiniMaxH3Client getClient = MiniMaxH3Client.builder().apiKey("test").transport(getTransport).build();
+    assertEquals("https://file.runapi.ai/image.png", getClient.textToImage().get("image-1").getImages().get(0).getUrl());
+    assertEquals("GET", getTransport.request.getMethod().name());
+    assertEquals("/api/v1/minimax_h3/text_to_image/image-1", getTransport.request.getPath());
+  }
+
+
+  @Test
+  void editImageSendsParametersAndDecodesImages() throws Exception {
+    CapturingTransport createTransport = new CapturingTransport("{\"id\":\"image-1\"}");
+    MiniMaxH3Client client = MiniMaxH3Client.builder().apiKey("test").transport(createTransport).build();
+    ai.runapi.minimaxh3.types.EditImageParams params = ai.runapi.minimaxh3.types.EditImageParams.builder()
+        .model("minimax-h3").prompt("A landscape").enablePromptExpansion(false).seed(0).sourceImageUrls(Collections.singletonList("https://cdn.runapi.ai/public/samples/image.jpg")).build();
+    assertEquals("image-1", client.editImage().create(params).getId());
+    assertEquals("POST", createTransport.request.getMethod().name());
+    assertEquals("/api/v1/minimax_h3/edit_image", createTransport.request.getPath());
+    JsonNode body = bodyJson(createTransport.request);
+    assertEquals("minimax-h3", body.get("model").asText());
+    assertEquals(false, body.get("enable_prompt_expansion").asBoolean());
+    assertEquals(0, body.get("seed").asInt());
+    CapturingTransport getTransport = new CapturingTransport("{\"id\":\"image-1\",\"status\":\"completed\",\"images\":[{\"url\":\"https://file.runapi.ai/image.png\"}]}");
+    MiniMaxH3Client getClient = MiniMaxH3Client.builder().apiKey("test").transport(getTransport).build();
+    assertEquals("https://file.runapi.ai/image.png", getClient.editImage().get("image-1").getImages().get(0).getUrl());
+    assertEquals("GET", getTransport.request.getMethod().name());
+    assertEquals("/api/v1/minimax_h3/edit_image/image-1", getTransport.request.getPath());
+  }
+
   private static JsonNode bodyJson(HttpRequest request) throws Exception {
     JsonRequestBody body = (JsonRequestBody) request.getBody();
     ByteArrayOutputStream out = new ByteArrayOutputStream();

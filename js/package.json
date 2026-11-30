@@ -1,7 +1,7 @@
 {
   "name": "@runapi.ai/minimax-h3",
-  "version": "0.2.2",
-  "description": "RunAPI MiniMax H3 SDK for text-to-video, reference-media, and image-to-video workflows in JavaScript, Python, Ruby, Go, Java, and PHP",
+  "version": "0.3.0",
+  "description": "RunAPI MiniMax H3 SDK for image generation, image editing, text-to-video, reference-media, and image-to-video workflows in JavaScript, Python, Ruby, Go, Java, and PHP",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -23,7 +23,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@runapi.ai/core": "^0.5.4"
+    "@runapi.ai/core": "^0.5.2"
   },
   "devDependencies": {
     "tsup": "^8.0.0",

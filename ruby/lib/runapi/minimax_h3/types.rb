@@ -2,9 +2,9 @@
 
 module RunApi
   module MiniMaxH3
-    # Type definitions and constants for MiniMax H3 video generation.
+    # Type definitions and constants for MiniMax H3 image and video generation.
     module Types
-      # A generated video file with a download URL.
+      # A generated media file with a download URL.
       class MediaUrl < RunApi::Core::BaseModel
         optional :url, String
       end
@@ -20,6 +20,19 @@ module RunApi
       # Narrowed response returned after successful completion, guaranteeing videos is present.
       class CompletedVideoTaskResponse < VideoTaskResponse
         required :videos, [-> { MediaUrl }]
+      end
+
+      # Image generation task status and results. Poll until status reaches a terminal state.
+      class ImageTaskResponse < RunApi::Core::TaskResponse
+        required :id, String
+        optional :status, String, enum: -> { RunApi::Core::TaskResponse::Status::ALL }
+        optional :images, [-> { MediaUrl }]
+        optional :error, String
+      end
+
+      # Narrowed response returned after successful completion, guaranteeing images is present.
+      class CompletedImageTaskResponse < ImageTaskResponse
+        required :images, [-> { MediaUrl }]
       end
     end
   end

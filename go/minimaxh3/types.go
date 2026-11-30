@@ -11,10 +11,10 @@ type Video struct {
 }
 
 type AsyncTaskResponse struct {
-	Usage *core.TaskUsage `json:"usage,omitempty"`
-	ID     string `json:"id"`
-	Status string `json:"status"`
-	Error  string `json:"error,omitempty"`
+	Usage  *core.TaskUsage `json:"usage,omitempty"`
+	ID     string          `json:"id"`
+	Status string          `json:"status"`
+	Error  string          `json:"error,omitempty"`
 }
 
 func (r AsyncTaskResponse) GetID() string     { return r.ID }
@@ -46,4 +46,40 @@ type ImageToVideoParams struct {
 	DurationSeconds    int    `json:"duration_seconds,omitempty" help:"optional; 4 to 15 seconds; default 6"`
 	OutputResolution   string `json:"output_resolution,omitempty" help:"optional; 768p or 2k; default 2k"`
 	CallbackURL        string `json:"callback_url,omitempty" help:"optional; URL that receives completion callback"`
+}
+
+type Image struct {
+	URL string `json:"url"`
+}
+
+type ImageTaskResponse struct {
+	AsyncTaskResponse
+	Images []Image `json:"images,omitempty"`
+}
+
+type TextToImageParams struct {
+	Model                 Model  `json:"model" help:"required; model slug"`
+	Prompt                string `json:"prompt" help:"required; text prompt"`
+	OutputResolution      string `json:"output_resolution,omitempty" help:"optional; output resolution; omit with width and height"`
+	AspectRatio           string `json:"aspect_ratio,omitempty" help:"optional; aspect ratio; omit with width and height"`
+	EnablePromptExpansion *bool  `json:"enable_prompt_expansion,omitempty" help:"optional; expand the prompt"`
+	OutputFormat          string `json:"output_format,omitempty" help:"optional; image output format"`
+	Width                 int    `json:"width,omitempty" help:"optional; image width; requires height"`
+	Height                int    `json:"height,omitempty" help:"optional; image height; requires width"`
+	Seed                  *int   `json:"seed,omitempty" help:"optional; random seed"`
+	CallbackURL           string `json:"callback_url,omitempty" help:"optional; URL that receives completion callback"`
+}
+
+type EditImageParams struct {
+	Model                 Model    `json:"model" help:"required; model slug"`
+	Prompt                string   `json:"prompt" help:"required; text prompt"`
+	OutputResolution      string   `json:"output_resolution,omitempty" help:"optional; output resolution; omit with width and height"`
+	AspectRatio           string   `json:"aspect_ratio,omitempty" help:"optional; aspect ratio; omit with width and height"`
+	EnablePromptExpansion *bool    `json:"enable_prompt_expansion,omitempty" help:"optional; expand the prompt"`
+	OutputFormat          string   `json:"output_format,omitempty" help:"optional; image output format"`
+	Width                 int      `json:"width,omitempty" help:"optional; image width; requires height"`
+	Height                int      `json:"height,omitempty" help:"optional; image height; requires width"`
+	Seed                  *int     `json:"seed,omitempty" help:"optional; random seed"`
+	CallbackURL           string   `json:"callback_url,omitempty" help:"optional; URL that receives completion callback"`
+	SourceImageURLs       []string `json:"source_image_urls" help:"required; source image URLs"`
 }

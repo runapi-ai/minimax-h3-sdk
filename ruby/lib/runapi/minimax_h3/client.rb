@@ -2,7 +2,7 @@
 
 module RunApi
   module MiniMaxH3
-    # MiniMax H3 text-to-video and image-to-video generation API client.
+    # MiniMax H3 image and video generation API client.
     #
     # @example
     #   client = RunApi::MiniMaxH3::Client.new(api_key: "your-api-key")
@@ -11,6 +11,7 @@ module RunApi
     #     prompt: "A timelapse of cherry blossoms blooming in a Japanese garden"
     #   )
     class Client < RunApi::Core::Client
+      attr_reader :text_to_image, :edit_image
       # @return [Resources::TextToVideo] Text-to-video generation operations.
       attr_reader :text_to_video
       # @return [Resources::ImageToVideo] Image-to-video generation operations.
@@ -19,6 +20,8 @@ module RunApi
       def initialize(api_key: nil, **options)
         super
 
+        @text_to_image = Resources::TextToImage.new(http)
+        @edit_image = Resources::EditImage.new(http)
         @text_to_video = Resources::TextToVideo.new(http)
         @image_to_video = Resources::ImageToVideo.new(http)
       end

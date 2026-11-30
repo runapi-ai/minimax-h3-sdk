@@ -5,16 +5,22 @@ import ai.runapi.core.ClientOptions;
 import ai.runapi.core.http.HttpTransport;
 import java.net.URI;
 import ai.runapi.minimaxh3.resources.ImageToVideoResource;
+import ai.runapi.minimaxh3.resources.TextToImageResource;
+import ai.runapi.minimaxh3.resources.EditImageResource;
 import ai.runapi.minimaxh3.resources.TextToVideoResource;
 
 /** MiniMaxH3 model-family Java SDK client. */
 public final class MiniMaxH3Client extends BaseClient {
   private final ImageToVideoResource imageToVideo;
+  private final TextToImageResource textToImage;
+  private final EditImageResource editImage;
   private final TextToVideoResource textToVideo;
 
   private MiniMaxH3Client(ClientOptions options) {
     super(options);
     this.imageToVideo = new ImageToVideoResource(transport(), options());
+    this.textToImage = new TextToImageResource(transport(), options());
+    this.editImage = new EditImageResource(transport(), options());
     this.textToVideo = new TextToVideoResource(transport(), options());
   }
 
@@ -32,6 +38,10 @@ public final class MiniMaxH3Client extends BaseClient {
   public TextToVideoResource textToVideo() {
     return textToVideo;
   }
+
+  public TextToImageResource textToImage() { return textToImage; }
+
+  public EditImageResource editImage() { return editImage; }
 
   /** Builder for {@link MiniMaxH3Client}. */
   public static final class Builder extends BaseClient.Builder<Builder> {

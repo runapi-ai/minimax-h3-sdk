@@ -22,10 +22,12 @@
 </div>
 <br/>
 
-Typed SDKs for MiniMax H3 video generation through RunAPI. The public `minimax-h3-sdk` repository groups the JavaScript, Python, Ruby, Go, and Java packages. PHP is released from the split `minimax-h3-php` Composer repository.
+Typed SDKs for MiniMax H3 image and video generation through RunAPI. The public `minimax-h3-sdk` repository groups the JavaScript, Python, Ruby, Go, and Java packages. PHP is released from the split `minimax-h3-php` Composer repository.
 
-MiniMax H3 exposes two resources:
+MiniMax H3 exposes four resources:
 
+- `textToImage` / `text_to_image` for image generation from a prompt.
+- `editImage` / `edit_image` for editing with source images.
 - `textToVideo` / `text_to_video` for prompt-only requests and requests with reference images, videos, or audio.
 - `imageToVideo` / `image_to_video` for first-frame, last-frame, or first-and-last-frame requests.
 

@@ -4,6 +4,8 @@ require "runapi/core"
 require_relative "minimax_h3/types"
 require_relative "minimax_h3/resources/text_to_video"
 require_relative "minimax_h3/resources/image_to_video"
+require_relative "minimax_h3/resources/text_to_image"
+require_relative "minimax_h3/resources/edit_image"
 require_relative "minimax_h3/client"
 
 module RunApi

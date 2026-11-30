@@ -45,3 +45,33 @@ export type CompletedMiniMaxH3VideoResponse = MiniMaxH3VideoResponse & {
   status: 'completed';
   videos: MediaUrl[];
 };
+
+export interface MiniMaxH3TextToImageParams {
+  model: MiniMaxH3Model;
+  prompt: string;
+  output_resolution?: '1k' | '2k' | '4k';
+  aspect_ratio?: 'auto' | '1:1' | '5:4' | '4:3' | '3:2' | '16:9' | '21:9' | '4:5' | '3:4' | '2:3' | '9:16';
+  enable_prompt_expansion?: boolean;
+  output_format?: 'png' | 'jpeg';
+  width?: number;
+  height?: number;
+  seed?: number;
+  callback_url?: string;
+}
+
+export interface MiniMaxH3EditImageParams extends MiniMaxH3TextToImageParams {
+  source_image_urls: string[];
+}
+
+export interface MiniMaxH3ImageResponse extends TaskResponse {
+  id: string;
+  status: AsyncTaskStatus;
+  images?: MediaUrl[];
+  error?: string;
+  [key: string]: unknown;
+}
+
+export type CompletedMiniMaxH3ImageResponse = MiniMaxH3ImageResponse & {
+  status: 'completed';
+  images: MediaUrl[];
+};

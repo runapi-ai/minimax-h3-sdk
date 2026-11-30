@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Install this agent skill to use MiniMax H3 text, reference-media, and first/last-frame video generation through RunAPI.
+  Install this agent skill to use MiniMax H3 image generation, image editing, and text, reference-media, and first/last-frame video generation through RunAPI.
 </p>
 
 <div align="center">

@@ -1,5 +1,20 @@
 # Changelog
 
+## [python/v0.4.0](https://github.com/runapi-ai/minimax-h3-sdk/releases/tag/python%2Fv0.4.0) - 2026-11-30
+
+### Breaking
+- Require Python 3.10 or newer.
+  Migration: Upgrade the Python runtime to 3.10 or newer before installing or upgrading this package.
+
+### Added
+- Add MiniMax H3 text-to-image and image editing with typed image results.
+
+## [js/v0.3.0](https://github.com/runapi-ai/minimax-h3-sdk/releases/tag/js%2Fv0.3.0), [ruby/v0.3.0](https://github.com/runapi-ai/minimax-h3-sdk/releases/tag/ruby%2Fv0.3.0), [go/v0.3.0](https://github.com/runapi-ai/minimax-h3-sdk/releases/tag/go%2Fv0.3.0), [java/v0.3.0](https://github.com/runapi-ai/minimax-h3-sdk/releases/tag/java%2Fv0.3.0) - 2026-11-30
+
+### Added
+- Add MiniMax H3 text-to-image and image editing with typed image results.
+
+
 ## [python/v0.3.0](https://github.com/runapi-ai/minimax-h3-sdk/releases/tag/python%2Fv0.3.0) - 2026-11-04
 
 ### Breaking
